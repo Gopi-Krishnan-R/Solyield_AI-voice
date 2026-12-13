@@ -1,4 +1,5 @@
 import {
+  env,
   AutoTokenizer,
   SpeechT5ForTextToSpeech,
   SpeechT5HifiGan,
@@ -10,7 +11,10 @@ import {
   splitIntoSpeechChunks,
 } from "../domain/ttsNormalizer";
 import type { AudioResult, VoiceConfig } from "./VoiceEngine";
-
+// This application must load models from bundled local assets only.
+env.localModelPath = "/models/";
+env.allowLocalModels = true;
+env.allowRemoteModels = false;
 export interface SpeechT5Config extends VoiceConfig {
   vocoderModelId?: string;
   speakerEmbeddingsUrl?: string;
