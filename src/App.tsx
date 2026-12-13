@@ -1,5 +1,5 @@
-import ASRPlayground from "./components/ASRPlayground";
+import TTSPlayground from "./components/TTSPlayground";
 
 export default function App() {
-  return <ASRPlayground />;
+  return <TTSPlayground />;
 }
