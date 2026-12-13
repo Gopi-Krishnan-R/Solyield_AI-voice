@@ -1,0 +1,29 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8f9fa;
+  color: #202124;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+
+.automatic-transcript {
+  min-height: 70px;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #eee;
+  border-radius: 8px;
+  font: inherit;
+}
