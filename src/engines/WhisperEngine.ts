@@ -1,11 +1,15 @@
 
-import { pipeline } from "@huggingface/transformers";
+import {
+  pipeline,
+} from "@huggingface/transformers";
+
 import type {
   VoiceConfig,
   TranscriptResult,
 } from "./VoiceEngine";
 
-const DEFAULT_MODEL = "onnx-community/whisper-base.en";
+import "./offlineRuntime";
+const DEFAULT_MODEL = "onnx-community/whisper-base";
 
 type ASRPipeline = (
   audio: Float32Array,
@@ -25,6 +29,7 @@ export class WhisperEngine {
       config.modelId ?? DEFAULT_MODEL,
       {
         dtype: config.dtype ?? "q8",
+        local_files_only: true,
       },
     );
 
@@ -67,8 +72,6 @@ export class WhisperEngine {
   }
 
   cancel(): void {
-    // The current pipeline wrapper cannot interrupt an in-flight
-    // ONNX inference call. It suppresses its result instead.
     this.cancelled = true;
   }
 
