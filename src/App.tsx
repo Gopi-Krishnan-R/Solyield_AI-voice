@@ -1,39 +1,18 @@
-
 import { useState } from "react";
+import "./App.css";
+import AppShell, { type AppMode } from "./components/AppShell";
 import ASRPlayground from "./components/ASRPlayground";
 import TTSPlayground from "./components/TTSPlayground";
-
-type Mode = "asr" | "tts";
+import VoiceAssistant from "./components/VoiceAssistant";
 
 export default function App() {
-  const [mode, setMode] = useState<Mode>("asr");
+  const [mode, setMode] = useState<AppMode>("asr");
 
   return (
-    <main>
-      <header>
-        <h1>SolYield Voice</h1>
-        <p>Offline speech recognition and synthesis</p>
-
-        <nav aria-label="Voice tools">
-          <button
-            type="button"
-            onClick={() => setMode("asr")}
-            aria-pressed={mode === "asr"}
-          >
-            Speech to Text
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMode("tts")}
-            aria-pressed={mode === "tts"}
-          >
-            Text to Speech
-          </button>
-        </nav>
-      </header>
-
-      {mode === "asr" ? <ASRPlayground /> : <TTSPlayground />}
-    </main>
+    <AppShell mode={mode} onModeChange={setMode}>
+      {mode === "asr" && <ASRPlayground />}
+      {mode === "tts" && <TTSPlayground />}
+      {mode === "assistant" && <VoiceAssistant />}
+    </AppShell>
   );
 }
