@@ -8,7 +8,7 @@ import {
   XIcon,
 } from "./Icons";
 
-export type AppMode = "asr" | "tts" | "assistant";
+export type AppMode = "conversation" | "asr" | "tts";
 
 interface AppShellProps {
   mode: AppMode;
@@ -26,6 +26,12 @@ interface NavItemConfig {
 
 const NAV_ITEMS: NavItemConfig[] = [
   {
+    id: "conversation",
+    label: "Conversation",
+    caption: "ASR + Agent + TTS",
+    icon: <MessageSquareIcon />,
+  },
+  {
     id: "asr",
     label: "Speech to Text",
     caption: "Whisper base (q8)",
@@ -36,13 +42,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     label: "Text to Speech",
     caption: "SpeechT5 + HiFi-GAN",
     icon: <VolumeIcon />,
-  },
-  {
-    id: "assistant",
-    label: "Voice Assistant",
-    caption: "Local conversation",
-    badge: "Shell",
-    icon: <MessageSquareIcon />,
   },
 ];
 
